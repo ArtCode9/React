@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { useState, useTransition } from 'react';
 import SampleJsx from "./component/SampleJsx.jsx";
 import Object from "./component/Object.jsx";
 import IfStatement from "./component/IfStatement.jsx";
@@ -34,6 +35,9 @@ import Contact from './component/Contact.jsx';
 import Products from './component/Products.jsx';
 import CarProducts from './component/CarProducts.jsx';
 import BikeProducts from './component/BikeProducts.jsx';
+import Navigation from './component/StyleActiveLinks.jsx';
+import CustomerAi from './component/CustomerAi.jsx';
+import Transition from './component/Transition.jsx';
 
 const carinfo = {
   name: "Chevy",
@@ -46,14 +50,44 @@ const carinfo = {
 const booksi = ["alt1", "alt2",];
 
 function App() {
+  const [text, setText] = useState();
+  const [results, setResults] = useState();
+  const [isPending, startTransition] = useTransition();
+
+  const handleChange = (e) => {
+    // Urgent: Update input right away
+    setText(e.target.value);
+
+    // Non-urgent: Update search results
+    startTransition(() => {
+      setResults(e.target.value);
+    });
+  };
+
   return (
    <BrowserRouter>
+      <div>
+          <input value={text} onChange={handleChange} />
+          {isPending ? (
+            <p>Loading....</p>
+          ) : (
+            <p>Search results for: {results}</p>
+          )}
+          {/* 
+            In this example:
+             - The input field updates immediately (urgent update)
+             - The search results update is marked as a transition (non-urgent)
+             - The loading message shows while the transition is pending
+          */}
+      </div>
       {/* Navigation */}
       <nav>
         <Link to="/">Home</Link> |{" | "}
         <Link to="/about">About</Link> |{" | "}
         <Link to="/contact">Contact</Link> {" | "}
-        <Link to="/Products">Products</Link>
+        <Link to="/Products">Products</Link> {" | "}
+        <Link to="/customer/Tobias">Customer</Link>{" | "}
+        <Link to="/customer/artCode9">Customer</Link>
       </nav>
 
       {/* Routes */}
@@ -65,15 +99,18 @@ function App() {
           <Route path="CarProducts" element={<CarProducts />} />
           <Route path="BikeProducts" element={<BikeProducts />} />
         </Route>
+        <Route path="/customer/:name" element={<CustomerAi />} />
       </Routes>
       
     <div className="App">
       <h1>Hello World !!!!</h1>       
+      <Transition />
       <CssInJsProps />
       <CssInJs />
       <CssModules />
       <LazyLoading />
       <SuspenseSection />
+      <Navigation />
       <BubblingPortal />
       <RadioSection />
       <MyAppPortal />
