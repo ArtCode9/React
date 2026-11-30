@@ -38,6 +38,8 @@ import BikeProducts from './component/BikeProducts.jsx';
 import Navigation from './component/StyleActiveLinks.jsx';
 import CustomerAi from './component/CustomerAi.jsx';
 import Transition from './component/Transition.jsx';
+import ForwardRef from './component/ForwardRef.jsx';
+
 
 const carinfo = {
   name: "Chevy",
@@ -105,6 +107,7 @@ function App() {
     <div className="App">
       <h1>Hello World !!!!</h1>       
       <Transition />
+      <ForwardRef />
       <CssInJsProps />
       <CssInJs />
       <CssModules />
