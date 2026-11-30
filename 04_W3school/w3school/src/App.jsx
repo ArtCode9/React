@@ -39,6 +39,7 @@ import Navigation from './component/StyleActiveLinks.jsx';
 import CustomerAi from './component/CustomerAi.jsx';
 import Transition from './component/Transition.jsx';
 import ForwardRef from './component/ForwardRef.jsx';
+import FavoriteColor from './component/Hooks.jsx';
 
 
 const carinfo = {
@@ -107,13 +108,23 @@ function App() {
     <div className="App">
       <h1>Hello World !!!!</h1>       
       <Transition />
+      <hr></hr>
+      <FavoriteColor />
+      <hr></hr>
       <ForwardRef />
+      <hr></hr>
       <CssInJsProps />
+      <hr></hr>
       <CssInJs />
+      <hr></hr>
       <CssModules />
+      <hr></hr>
       <LazyLoading />
+      <hr></hr>
       <SuspenseSection />
+      <hr></hr>
       <Navigation />
+      <hr></hr>
       <BubblingPortal />
       <RadioSection />
       <MyAppPortal />
