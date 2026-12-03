@@ -1,5 +1,6 @@
 import UseStateExample from "./UseStateExample";
 import UseContextExample from "./UseContextExample";
+import UseRefExample from "./UseRefExample";
 
 function HooksPlayground() {
 
@@ -15,6 +16,7 @@ function HooksPlayground() {
 
          <UseStateExample />
          <UseContextExample />
+         <UseRefExample />
       </div>
    );
 }
@@ -29,4 +31,5 @@ UserContext.jsx
 UserInfo.jsx
 UserProfile.jsx
 UseContextExample.jsx
+UseRefExample.jsx
 */
