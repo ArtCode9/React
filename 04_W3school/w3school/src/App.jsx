@@ -42,6 +42,7 @@ import ForwardRef from './component/ForwardRef.jsx';
 import FavoriteColor from './component/Hooks.jsx';
 import UseStateFull from './component/UseStateFull.jsx';
 import Timer from './component/UseEffect.jsx';
+import HooksPlayground from './component/HooksPlayGround.jsx';
 
 const carinfo = {
   name: "Chevy",
@@ -108,6 +109,7 @@ function App() {
       
     <div className="App">
       <h1>Hello World !!!!</h1>       
+      <HooksPlayground />
       <Timer />
       <UseStateFull />
       <Transition />
