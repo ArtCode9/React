@@ -17,6 +17,7 @@ function App() {
       <Header />
       <main>
         <h2>Time to get started!</h2>
+        <h2>Hello from linux started</h2>
       </main>
     </div>
   );
