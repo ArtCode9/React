@@ -318,3 +318,63 @@ git push -u origin main
 # Future pushes
 git push
 ```
+
+-------------------------------------------
+-------------------------------------------
+-------------------------------------------
+-------------------------------------------
+
+# SSH Passphrase Security
+
+A passphrase encrypts the private SSH key and protects it if someone gains access to the key file.
+
+### 1. Add or Change the Passphrase
+
+```bash
+ssh-keygen -p -f ~/.ssh/id_ed25519
+```
+
+- `ssh-keygen`: Manages SSH keys.
+- `-p`: Changes the key's passphrase.
+- `-f`: Specifies the private key file.
+
+Enter the old passphrase (or press Enter if none exists), then enter and confirm the new passphrase.
+
+### 2. Add the Key to SSH Agent
+
+```bash
+ssh-add ~/.ssh/id_ed25519
+```
+
+Unlocks the private key and loads it into the SSH agent, allowing Git operations without repeatedly entering the passphrase.
+
+### 3. List Loaded SSH Keys
+
+```bash
+ssh-add -l
+```
+
+Displays the fingerprints of the keys loaded into the SSH agent.
+
+### 4. Test GitHub Authentication
+
+```bash
+ssh -T git@github.com
+```
+
+Verifies that GitHub recognizes the SSH key.
+
+### 5. Remove the Key from SSH Agent
+
+```bash
+ssh-add -d ~/.ssh/id_ed25519
+```
+
+Removes the loaded identity from the agent without deleting the private key file.
+
+### Security Notes
+
+- Never share or commit your private SSH key.
+- Always protect your private key with a strong passphrase.
+- Adding a passphrase does not change the public key or require updating GitHub.
+- After restarting Ubuntu, you may need to load the key into the SSH agent again.
