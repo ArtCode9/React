@@ -4,7 +4,7 @@
 export let mes = `This message come from inside module section `;
 
 
-
+export let apiKey = "adnasoflack1";
 
 // === function
 export function sum(a, b){
