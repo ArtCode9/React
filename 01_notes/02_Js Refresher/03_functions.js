@@ -84,5 +84,57 @@ const point = getPoint('number 3', 234);
  By wrapping the object and its curly braces with an extra pair of parentheses,
  JavaScript understands that the curly braces are not there to define a function body 
  but instead to create an object. Hence that object then gets returned.
- * 
+ 
+ */
+
+
+ /* functions exercise from course:
+ <script>
+      const quizData = {"title":"Exercise: Working with Functions","hasInstructions":false,"hasTests":true,"hasSolutions":true,"instructions":"<p>Your task is to write a new function that should be named <code>combine</code> and have the following characteristics:</p><ul><li><p>Accept <strong>three input values</strong></p></li><li><p><strong>Calculate</strong> <strong>a</strong> <strong>new value</strong> based on the three input values:&nbsp;<code>a *&nbsp;b / c</code> (if a, b &amp;&nbsp;c are the input values)</p></li><li><p><strong>Return</strong> the calculated result</p></li></ul>","tests":[{"file_name":"evaluate.js","content":"describe('combine() function', function() {\n    it('be callable', function() {\n        expect(() => combine()).not.toThrow()\n    });\n    it('return the correct result', function() {\n        const result = combine(2, 10, 2);\n        expect(result).toBe(10);\n    });\n});\n"}],"solutions":[{"file_name":"index.js","content":"function combine(a, b, c) {\n    return a * b / c;\n}\n"}]};
+
+      function renderCodeList(rootElement, codeList, className, titlePrefix) {
+        for (var i = 0; i < codeList.length; i++) {
+          var elem = codeList[i];
+          var jsElem = document.createElement('div');
+          jsElem.className = className;
+          var jsElemTitle = document.createElement('h3');
+          jsElemTitle.innerHTML = titlePrefix + ' ' + (i + 1);
+          var jsElemBody = document.createElement('code');
+          jsElemBody.className = 'code-block black-block';
+          jsElemBody.innerHTML = '<pre>' + elem.content + '</pre>';
+          jsElem.appendChild(jsElemTitle);
+          jsElem.appendChild(jsElemBody);
+          rootElement.appendChild(jsElem);
+        }
+      }
+
+      function main() {
+        // display the assignment
+        var codingTitle = document.getElementById('coding-title');
+        codingTitle.innerHTML = quizData.title;
+
+        var codingInstructions = document.getElementById('coding-instructions');
+        if (quizData.hasInstructions) {
+          codingInstructions.innerHTML = quizData.instructions;
+        } else {
+          codingInstructions.innerHTML = '<span class="italic-text">' + quizData.instructions + '</span>';
+        }
+
+        // display the test(s)
+        var codingTests = document.getElementById('coding-tests');
+        if (!quizData.hasTests) {
+          codingTests.innerHTML = '<span class="italic-text">' + quizData.tests + '</span>';
+        } else {
+          renderCodeList(codingTests, quizData.tests, 'coding-test', 'Test');
+        }
+
+        // display the solution(s)
+        var codingSolutions = document.getElementById('coding-solutions');
+        if (!quizData.hasSolutions) {
+          codingSolutions.innerHTML = '<span class="italic-text">' + quizData.solutions + '</span>';
+        } else {
+          renderCodeList(codingSolutions, quizData.solutions, 'coding-solution', 'Solution');
+        }
+      }
+    </script>
  */
