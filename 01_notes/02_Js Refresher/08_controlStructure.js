@@ -10,6 +10,7 @@ if(10 === 10) {
    // ....
 }
 
+// const password = prompt("Your Password : ");
 // const password = "asdwe123";
 
 // if ( password === "hello") {
@@ -21,6 +22,7 @@ if(10 === 10) {
 // }
 
 
+// game pick one element at each time
 const games = ['game1', 'game2', 'game3'];
 
 for (const game of games) {
