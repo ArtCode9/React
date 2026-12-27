@@ -1,4 +1,4 @@
-export default function CoreConcept ({ image, title, description}) {
+function CoreConcept ({ image, title, description}) {
    return(
       <li>
          <img src={image} alt={title} />
@@ -7,3 +7,5 @@ export default function CoreConcept ({ image, title, description}) {
       </li>
    );
 }
+
+export default CoreConcept

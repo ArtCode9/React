@@ -7,7 +7,7 @@ function genRandomInt(max){
 }
 
 
-export default function Header() {
+function Header() {
    const description = reactDescription[genRandomInt(2)];
 
    return (
@@ -20,3 +20,5 @@ export default function Header() {
       </header>
    );
 }
+
+export default Header
