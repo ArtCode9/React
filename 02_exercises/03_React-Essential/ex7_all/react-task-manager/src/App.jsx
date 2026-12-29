@@ -1,84 +1,121 @@
 import { useState } from "react";
-import TaskList from "./components/TaskList.jsx";
-import TaskForm from "./components/TaskForm.jsx";
-import CounterDashboard from './components/CounterDashboard'
-import TaskPriorityManager from './components/TaskPriorityManager'
 
+import TaskStatsCard from "./components/TaskStatsCard";
 
 function App() {
-  
   const [tasks, setTasks] = useState([
-    { id: 1, title: 'Learn React Basic', status: 'Todo', priority: 'Medium'},
-    { id: 2, title: 'Practice Component', status: 'Doing', priority: 'Medium'},
-  ])
-
-  const [filter, setFilter] = useState('All')
-
-  const filteredTasks = filter === 'All' 
-        ? tasks 
-        : tasks.filter(task => task.status === filter)
-
-  function addTask(title, status) {
-    const newTask = {
-      id: Date.now(),
-      title,
-      status,
+    {
+      id: 1,
+      title: "Learn React",
+      status: "todo",
+    },
+    {
+      id: 2,
+      title: "Build Task Manager",
+      status: "todo",
+    },
+    {
+      id: 3,
+      title: "Study JSX",
+      status: "completed",
+    },
+    {
+      id: 4,
+      title: "Never Give up",
+      status: "in-progress",
     }
+  ]);
 
-    setTasks(prev => [...prev, newTask])
-  }
+  /* 
+    state is information that a components remembers between renders.
+    when state changes react schedules a re-render to update the interface
 
-  function deleteTask(id){
-    setTasks(prev => prev.filter(task => task.id !== id))
-  }
+    tasks = state value => current task array
+    setTasks = setter function  => Update the tasks array
+    useState = React Hook  -   initial value(initial array) : [] 
+  */
 
-  function updateTaskPriority(taskId, newPriority) {
-    setTasks(prev => prev.map(task => 
-      task.id === taskId ? { ...task, priority: newPriority} : task
-    ))
+  const totalTasks = tasks.length;
+
+  const todoTasks = tasks.filter(
+    task => task.status === "todo"
+  ).length;
+
+  const inProgressTasks = tasks.filter(
+    task => task.status === "in-progress"
+  ).length;
+
+  const completedTasks = tasks.filter(
+    task => task.status === "completed"
+  ).length;
+
+
+
+  function handleAddTask() {
+   const newTask = {
+      id: crypto.randomUUID(),
+      title: "New Task",
+      status: "todo",
+   }
+    
+   setTasks(currentTasks => [
+      ...currentTasks,
+      newTask,
+   ]);    
   }
 
   return (
-    <div className="p-6 max-w-md mx-auto">
-      <h1 className="text-3xl font-bold text-cyan-400 text-center mb-6">
-        React Task Manager</h1>
-      <div className="mb-6 flex justify-center">
-      <select value={filter} onChange={e => setFilter(e.target.value)} className="
-            px-4 py-2 rounded-lg
-            bg-gray-700 text-white
-            focus:outline-none focus:ring-2 focus:ring-cyan-400
-            shadow-md
-      ">
-        <option value="All">All</option>
-        <option value="Todo">Todo</option>
-        <option value="Doing">Doing</option>
-        <option value="Done">Done</option>
-      </select>
+    <main className="min-h-screen bg-slate-950 text-white">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+
+        <header className="mb-8">
+            <p className="text-sm font-medium uppercase tracking-widest text-sky-400">
+              Productivity Workspace
+            </p>
+
+            <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+              Task Manager
+            </h1>
+
+            <button 
+              type="button"
+              onClick={handleAddTask}
+              className="
+                  rounded-xl
+                  bg-purple-600
+                  px-5 py-3
+                  font-medium text-white
+                  transition-colors duration-200
+                  hover:bg-purple-500
+                  focus-visible:outline-none
+                  focus-visible:ring-2
+                  focus-visible:ring-purple-400
+                  focus-visible:ring-offset-2
+                  focus-visible:ring-offset-slate-950
+                ">
+               + New Task
+            </button>
+
+            <p className="mt-2 text-slate-400">
+              Organize your tasks and track your progress
+            </p>
+        </header>
+        <section aria-label="Task statistics"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        >
+
+          <TaskStatsCard label="Total Tasks" value={totalTasks}/>
+          <TaskStatsCard label="To Do" value={todoTasks}/>
+          <TaskStatsCard label="In Progress" value={inProgressTasks}/>
+          <TaskStatsCard label="Completed" value={completedTasks}/>
+
+        </section>
+
       </div>
-      <TaskForm onAddTask={addTask}/>
-      <TaskList tasks={filteredTasks} onDeleteTask={deleteTask} />
-
-      <CounterDashboard /> {/* 🧩 new feature */}
-
-      <TaskPriorityManager 
-        tasks={tasks}
-        onUpdatePriority={updateTaskPriority}
-      />
-    </div>
+    </main>  
   )
 }
 
 export default App;
 
 
-/* 
-  TaskForm will add tasks
-  TaskList will display tasks
-
-  therefore , state must live in App.jsx 👍
-
-  tasks state is now global (App-level)
-  addTask is passed down as a function
-  children never modify state directly
-
-*/
