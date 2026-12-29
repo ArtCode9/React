@@ -1,29 +1,14 @@
 import { useState } from "react";
 
 import TaskStatsCard from "./components/TaskStatsCard";
+import TaskCard from "./components/TaskCard";
 
 function App() {
   const [tasks, setTasks] = useState([
-    {
-      id: 1,
-      title: "Learn React",
-      status: "todo",
-    },
-    {
-      id: 2,
-      title: "Build Task Manager",
-      status: "todo",
-    },
-    {
-      id: 3,
-      title: "Study JSX",
-      status: "completed",
-    },
-    {
-      id: 4,
-      title: "Never Give up",
-      status: "in-progress",
-    }
+    { id: 1, title: "Learn React", status: "todo", },
+    { id: 2, title: "Build Task Manager", status: "todo", },
+    { id: 3, title: "Study JSX", status: "completed", },
+    { id: 4, title: "Never Give up", status: "in-progress", }
   ]);
 
   /* 
@@ -109,6 +94,20 @@ function App() {
           <TaskStatsCard label="In Progress" value={inProgressTasks}/>
           <TaskStatsCard label="Completed" value={completedTasks}/>
 
+        </section>
+        <section aria-label="Task list" className="mt-8">
+          <h2 className="mb-4 text-2xl font-semibold"
+          >Your Tasks
+          </h2>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {tasks.map(task => (
+              <TaskCard key={task.id} task={task}/>
+            // React uses key to identify which ite,s were added, removed, reordered
+            // Use the tasks id than the array index, also is a special react attribute 
+            // it is not passed to the component as ordinary prop
+            ))}
+          </div>
         </section>
 
       </div>
