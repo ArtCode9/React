@@ -1,0 +1,100 @@
+                    TASK MANAGER
+                         |
+                  React Application
+                         |
+          +--------------+--------------+
+          |              |              |
+       App.jsx        Components      React State
+          |              |              |
+          |          +---+---+          |
+          |          |       |          |
+          |      TaskCard  TaskStatsCard|
+          |          |       |          |
+          +----------+-------+----------+
+                     |
+                  useState
+                     |
+                  tasks[]
+                     |
+          +----------+-----------+
+          |          |           |
+        .map()    .filter()   setTasks()
+          |          |           |
+      Render       Calculate    Update
+      TaskCard     Statistics   Task Array
+          |          |           |
+          +----------+-----------+
+                     |
+                React Re-render
+                     |
+               Updated UI
+____________________________________________________________________
+1. Core concepts and descriptions:
+Concept	= Simple description
+App.jsx	 = Parent component that manages the application.
+useState	 = React Hook that stores information between renders.
+tasks	 = Current array containing all tasks.
+setTasks  =	Function used to update the task state.
+TaskCard	= Child component responsible for displaying one task.
+TaskStatsCard	= Reusable component displaying a statistic.
+Props	 = Information or functions passed from parent to child.
+.map() =	Creates a new array by transforming each item.
+.filter() =	Creates a new array containing matching items.
+key = 	Helps React identify individual list items.
+onClick	= Handles a user's button click.
+Event handler	= Function that runs in response to an event.
+Spread operator ...	 = Copies properties or array elements.
+Immutable update	= Creates new state instead of modifying existing state.
+Conditional rendering	= Displays different UI depending on a condition.
+Derived state	= Values calculated from existing state.
+Re-render	= React updates the component UI after state changes.
+---------------------------------------------------------------------
+Adding a task:
+User clicks New Task
+        ↓
+onClick
+        ↓
+handleAddTask()
+        ↓
+setTasks()
+        ↓
+New task added to array
+        ↓
+React re-renders
+        ↓
+.map() renders new TaskCard
+        ↓
+.filter() recalculates statistics
+
+-----------------------------------------------
+Completing a task:
+
+User clicks Mark as Completed
+        ↓
+TaskCard receives onToggle through props
+        ↓
+onToggle(task.id)
+        ↓
+handleToggleTask(taskId)
+        ↓
+.map() finds matching task
+        ↓
+Spread operator creates updated object
+        ↓
+setTasks() updates state
+        ↓
+React re-renders
+        ↓
+TaskCard updates its badge and button
+        ↓
+Statistics update automatically
+--------------------------------------------------
+3. Most important relationships to remember
+- Parent → Child: Props transfer data and functions.
+- Child → Parent: Event callbacks request changes to parent-managed state.
+- State → UI: React renders the interface based on state.
+- State update → Re-render: Updating state causes React to render again.
+- .map() → Components: Converts task data into task cards.
+- .filter() → Statistics: Calculates counts from task data.
+- Spread operator → Immutable updates: Preserves existing data
+  while creating updated objects.
